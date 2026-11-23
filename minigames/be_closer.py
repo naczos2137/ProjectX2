@@ -22,7 +22,7 @@ class BeCloser(MiniGame):
             ('Ile kcal ma pół litra żóbra?', 210),
             ('Ile kosztuje Frytosize Mieszany 220g w Kebab King (14.03.2026)?', 44),
             ('Ile km ma wisła?', 1047),
-            ('Ile wynosi 2^12?', 2**12),
+            ('Ile wynosi 2^13?', 2**13),
             ('Jaka liczba została wylosowana (1-1000)?', random.randint(1, 1000)),
             ('Ile pieniędzy ma najbogatszy gracz?', max([player.money for player in players.values()])),
             (r'Ile % alkoholu ma soplica czekoladowa wedel?', 15),
@@ -39,7 +39,10 @@ class BeCloser(MiniGame):
             ('Ile części ma skibidi toilet (stan 27.07.2026)?', 79),
             ('Ile kosztują te słuchawki do wykrywania chorób biorezonansem?\n<img src="/static/minigames/lek_sluchawki.png" width="200">', 1300),
             ('Ile kosztuje taki kamień do cipy przyciągający partnerów?\n<img src="/static/minigames/lek_cipojajo.png" width="200">', 333),
-            ('Ile kosztuje godzinna sesja zdejmowania klątw?\n<img src="/static/minigames/lek_szaman.png" width="200">', 1099)
+            ('Ile kosztuje godzinna sesja zdejmowania klątw?\n<img src="/static/minigames/lek_szaman.png" width="200">', 1099),
+            ('Ile odcinków ma One Piece (stan 27.09.2026)?', 1180),
+            ('Ile klawiszy ma fortepian?', 88),
+            ('Jeśli Jaś i Małgosia zjedzą 1/3 ciasta, a potem Jaś zje 1/2 tego co zostało, a Małgosia zje 1/4 tego co zostało, to policz masę słońca w tonach?', 1.989e27),
         ]
 
         self.players: dict[str, Player] = players
@@ -72,4 +75,3 @@ class BeCloser(MiniGame):
                             self.players[guess[0]].new_beers += 1
                             if self.question[1] * 0.25 > guess[1] or self.question[1] * 3 < guess[1]:
                                 self.players[guess[0]].new_beers += 1
-

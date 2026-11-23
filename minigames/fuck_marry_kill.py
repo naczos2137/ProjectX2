@@ -82,7 +82,7 @@ PERSONS: dict[str, dict[int, list[str]]] = {
                 'Fagata',
                 'Seksmasterka',
                 'Bonnie Blue',
-                'Lily Phillips'
+                'Lily Phillips',
                 'Sasha Grey',
                 'Ice Spice',
                 'Sweetie Fox',
@@ -94,6 +94,7 @@ PERSONS: dict[str, dict[int, list[str]]] = {
                 'Fretka z Fineasha i Ferba',
                 'Velma z Scooby Doo',
                 'Toy Chicka',
+                'North West'
             ],
             3: [
                 'Anna Lewandowska',

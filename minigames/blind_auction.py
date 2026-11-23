@@ -30,10 +30,6 @@ TASKS = [
     'Zrób freestyle disstrack na osobę na ostatnim miejscu',
     'Wypij shota zrobionego przez osobę na 2 miejscu',
     'Przez minutę komentuj na żywo to, co robi osoba na 2 miejscu, jakbyś relacjonował finał mistrzostw świata',
-    'Wygłoś przez minutę przemowę, dlaczego to właśnie ty powinieneś zostać burmistrzem tego pokoju',
-    'Zrób 45-sekundowy stand-up o tej ekipie — żartuj z sytuacji, nie z czyichś kompleksów',
-    'Z osobą na 2 miejscu odegrajcie dramatyczną scenę rozstania, w której jedna osoba jest tosterem',
-    'Przez minutę prowadź teleturniej, w którym pozostali gracze są uczestnikami; wymyśl pytania i ogłoś zwycięzcę',
 ]
 
 class BlindAuction(MiniGame):
