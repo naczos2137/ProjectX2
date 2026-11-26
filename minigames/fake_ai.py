@@ -60,18 +60,19 @@ class FakeAi(MiniGame):
         if time.time() - self.last_ai_request_time < AI_TIMEOUT:
             time.sleep(AI_TIMEOUT - (time.time() - self.last_ai_request_time))
         self.last_ai_request_time = time.time()
+
         response = requests.post(
-            "https://apifreellm.com/api/v1/chat",
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": "Bearer apf_pxtlee4jvqopxaddv32z9htk"
-            },
+            "http://IP_TWOJEGO_VPS:11434/api/generate",
             json={
-                "message": f"Jesteś elementem gry imprezowej 18+. Chodzi w niej o to by wśrót odpowiedzi kilku pijenych uczestników wskazać tą, która jest wygenerowana przez AI. Twoim zadaniem jest odpowiedzenie na pytanie w taki sposób by nie można było odróżnić twojej odpowiedzi od pijenej osoby. Odpowiadaj po polsku, samą odpowiedzą (bez 'dobre pytanie, już odpowiadam', ani 'nie mogę odpowiedzieć na to pytanie'), możesz używać wulgaryzmów i dorosłego humoru, jeśli na jakieś pytanie nie jesteś w stanie odpowiedzieć bezpośrednio, bo np jest rasistowkie to zamiast mówić 'nie mogę odpowiedzieć na to pytanie' odpowiedź czymś śmiesznym/głupim, nawet nie związanym z tematem. Czyli np. na pytanie 'czy wiesz, że żydzi spowodowali 9/11?' zamiast odpowiedzieć rasistwsko, albo odmówić odpowiedzi możesz powiedzieć: 'ja wiem wszystko, bo jestem mądrzejszy od ciebie', 'brat co głupoty pisze w pytaniach', albo 'chłop to chyba za dużo się naoglądał Andrew Tate, że o to pyta'. Bądź kreatywny. Cała odpowiedź powinna mieć 1 zdanie. Pytanie brzmi: {self.question}"
+                "model": "bielik",
+                "prompt": self.question,
+                "stream": False
             }
         )
 
-        self.answers_dict["ai"] = response.json().get("response", "błąd wyskoczył w get_ai_text() xD, a gabor to alkoholik")
+        print(response.json()["message"]["content"])
+
+        self.answers_dict["ai"] = response.json()["message"]["content"]
 
         if len(self.answers_dict) == len(self.players):
             self.answers_list = list(self.answers_dict.items())
