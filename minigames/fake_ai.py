@@ -62,7 +62,7 @@ class FakeAi(MiniGame):
         self.last_ai_request_time = time.time()
 
         response = requests.post(
-            "http://IP_TWOJEGO_VPS:11434/api/generate",
+            "http://localhost:11434/api/generate",
             json={
                 "model": "bielik",
                 "prompt": self.question,
