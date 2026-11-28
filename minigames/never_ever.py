@@ -102,7 +102,8 @@ QUESTIONS = {
         "spiraciłem gry",
         "nigdy się nie ciołem",
         "rysowałem graffiti",
-        "pobiłem się na ulicy"
+        "pobiłem się na ulicy",
+        "sikałem w miejscu publicznym"
     ],
     "ŻYCIE": [
         "przeczytałem całej książki w tym roku",

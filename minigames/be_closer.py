@@ -18,9 +18,9 @@ class BeCloser(MiniGame):
             ('Jaki nr ma ostatni stream z robienia Projekt X?', 14),
             ('Ile % VATu jest na yerba mate?', 7),
             ('Ile jest SCP na głównej polskiej liście (22.03.2026)? (liczy się ilość zajętych numerów, wiele SCP-PL-001 liczy się jako jeden)', 406),
-            ('Ile sekund mineło od 1 stycznia 1970 roku 00:00?', int(time.time())),
+            # ('Ile sekund mineło od 1 stycznia 1970 roku 00:00?', int(time.time())),
             ('Ile kcal ma pół litra żóbra?', 210),
-            ('Ile kosztuje Frytosize Mieszany 220g w Kebab King (14.03.2026)?', 44),
+            # ('Ile kosztuje Frytosize Mieszany 220g w Kebab King (14.03.2026)?', 44),
             ('Ile km ma wisła?', 1047),
             ('Ile wynosi 2^13?', 2**13),
             ('Jaka liczba została wylosowana (1-1000)?', random.randint(1, 1000)),
@@ -43,6 +43,12 @@ class BeCloser(MiniGame):
             ('Ile odcinków ma One Piece (stan 27.09.2026)?', 1180),
             ('Ile klawiszy ma fortepian?', 88),
             ('Jeśli Jaś i Małgosia zjedzą 1/3 ciasta, a potem Jaś zje 1/2 tego co zostało, a Małgosia zje 1/4 tego co zostało, to policz masę słońca w tonach?', 1.989e27),
+            ('Jaka jest średnia długość maczugi Japończyków w cm?', 13),
+            ("W ilu pornosach wzięła udział Sasha Grey?", 477),
+            ('Ile lat ma ten femboy?\n<img src="/static/minigames/femboy1.png" width="200">', 28),
+            ('Ile lat ma ten femboy?\n<img src="/static/minigames/femboy2.png" width="200">', 30),
+            ('Ile lat ma ten femboy?\n<img src="/static/minigames/femboy3.png" width="200">', 55),
+            ('Ile lat minęło od założenia Browaru Namysłów do pierwszego w historii ogłoszenia niepodległości przez Ukraine?\n<img src="/static/minigames/namyslow.png" width="200">', 597),
         ]
 
         self.players: dict[str, Player] = players
