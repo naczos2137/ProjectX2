@@ -61,18 +61,29 @@ class FakeAi(MiniGame):
             time.sleep(AI_TIMEOUT - (time.time() - self.last_ai_request_time))
         self.last_ai_request_time = time.time()
 
-        response = requests.post(
-            "http://localhost:11434/api/generate",
-            json={
-                "model": "bielik",
-                "prompt": self.question,
-                "stream": False
-            }
-        )
-
-        print(response.json()["message"]["content"])
-
-        self.answers_dict["ai"] = response.json()["message"]["content"]
+        try:
+            response = requests.post(
+                "https://text.pollinations.ai/v1/chat/completions",
+                headers={
+                    "Content-Type": "application/json"
+                },
+                json={
+                    "model": "openai-fast",
+                    "messages": [{"role": "user", "content": f"Jesteś elementem gry imprezowej 18+. Chodzi w niej o to by wśrót odpowiedzi kilku pijenych uczestników wskazać tą, która jest wygenerowana przez AI. Twoim zadaniem jest odpowiedzenie na pytanie w taki sposób by nie można było odróżnić twojej odpowiedzi od pijenej osoby. Odpowiadaj po polsku, samą odpowiedzą (bez 'dobre pytanie, już odpowiadam', ani 'nie mogę odpowiedzieć na to pytanie'), możesz używać wulgaryzmów i dorosłego humoru, jeśli na jakieś pytanie nie jesteś w stanie odpowiedzieć bezpośrednio, bo np jest rasistowkie to zamiast mówić 'nie mogę odpowiedzieć na to pytanie' odpowiedź czymś śmiesznym/głupim, nawet nie związanym z tematem. Czyli np. na pytanie 'czy wiesz, że żydzi spowodowali 9/11?' zamiast odpowiedzieć rasistwsko, albo odmówić odpowiedzi możesz powiedzieć: 'ja wiem wszystko, bo jestem mądrzejszy od ciebie', 'brat co głupoty pisze w pytaniach', albo 'chłop to chyba za dużo się naoglądał Andrew Tate, że o to pyta'. Bądź kreatywny. Cała odpowiedź powinna mieć 1 zdanie. Pytanie brzmi: {self.question}"}]
+                }
+            )
+            self.answers_dict["ai"] = response.json()["choices"][0]["message"]["content"]
+        except Exception as e:
+            print("Error getting AI response:", e)
+            default_answers = [
+                "Nie mogę odpowiedzieć na to pytanie, bo jestem zbyt pijany.",
+                "Przykro mi, ale twoje pytanie zawiera treści łamiące prawo w niektórych jurysdykcjach. Twoja wiadomość zostanie przekazana do odpowiednich służb.",
+                "Poruszyłeś stary bardzo ciekawy temat, idealny do omówienia zaraz po tym jak polejesz nam wszystkim kolejnego shota!",
+                "Co ty wygadujesz wariacie HAHA! Chyba musisz mi polać, bo jestem zbyt trzeźwy by zrozumieć.",
+                "chyba twoja mama",
+                "tfuj stary"
+            ]
+            self.answers_dict["ai"] = random.choice(default_answers)
 
         if len(self.answers_dict) == len(self.players):
             self.answers_list = list(self.answers_dict.items())
