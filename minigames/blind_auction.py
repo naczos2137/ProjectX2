@@ -9,7 +9,7 @@ from typing import Callable
 TASKS = [
     'Zrób 20 pompek',
     'Zrób 1 pompkę na 1 ręce',
-    'Zrób 10 przysiadów bułgarskich',
+    'Zrób 20 przysiadów bułgarskich',
     'Zrób 25 przysiadów',
     'Zrób 50 brzuszków',
     'Szot czystej',
@@ -24,7 +24,7 @@ TASKS = [
     'Zmień się 1 częścią ubrania z osobą na 2 miejscu',
     'Wymyśl (nie może być istniejąca) teorie sposkową i na freestajlu zacznij wszystkich do niej przekonywać, odpowiedź na wszystkie pytania do niej, cały czas wyglądaj na śmiertelnie poważnego',
     'Wyślij to do ostatniej osoby na Messengerze (podczas licytacji nie możesz sprawdzać kto to jest): \n<img src="/static/minigames/never_give_up.png" width="200">',
-    'Zjedź łyżeczkę cukru',
+    'Zjedź łyżkę cukru',
     'Zrób 1 minutę planka',
     'Zaśpiewaj karaoke piosenki wybranej przez osobę na 2 miejscu (piosenka musi być znana przez innych)',
     'Zrób freestyle disstrack na osobę na ostatnim miejscu',

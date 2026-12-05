@@ -48,6 +48,7 @@ class BeCloser(MiniGame):
             ('Ile lat ma ten femboy?\n<img src="/static/minigames/femboy1.png" width="200">', 28),
             ('Ile lat ma ten femboy?\n<img src="/static/minigames/femboy2.png" width="200">', 30),
             ('Ile lat ma ten femboy?\n<img src="/static/minigames/femboy3.png" width="200">', 55),
+            ('Ile lat ma ten femboy?\n<img src="/static/minigames/femboy4.png" width="200">', 25),
             ('Ile lat minęło od założenia Browaru Namysłów do pierwszego w historii ogłoszenia niepodległości przez Ukraine?\n<img src="/static/minigames/namyslow.png" width="200">', 597),
         ]
 
